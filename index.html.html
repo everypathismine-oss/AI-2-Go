@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="AI 2 Go — I automate lead follow-up so you never lose a lead again. The AI Lead Follow-Up System for real estate agencies of 5–20 agents: replies to every new lead in under 2 minutes, qualifies them, books the showing/call, updates the CRM, and revives old leads. $1,495 setup + $199/mo — built in 7 days." />
+<link rel="icon" href="data:," />
+<title>AI 2 Go — Never Lose a Real Estate Lead Again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FAF7F0;
+    --black:#0F0F0F;
+    --white:#FFFFFF;
+    --orange:#FF4A1C;
+    --grey:#6E6A61;
+    --grey-light:#A39C8E;
+    --line:#E4DCCB;
+    --line-dark:rgba(255,255,255,.22);
+    --radius:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--black);-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%;font-size:16px;line-height:1.5}
+  img,svg,video,iframe{max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  @media(min-width:641px){.wrap{padding:0 32px}}
+  @media(min-width:1025px){.wrap{max-width:1160px;padding:0 24px}}
+  a{color:inherit}
+  ::selection{background:var(--orange);color:#fff}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 28px;font-size:1rem;line-height:1.2;min-height:48px;border:1.5px solid var(--black);cursor:pointer;transition:background .15s ease,color .15s ease,transform .15s ease;background:transparent;color:var(--black);text-align:center;max-width:100%}
+  .btn:active{transform:scale(.98)}
+  .btn-black{background:var(--black);color:#fff}
+  .btn-black:hover{background:#2a2a28}
+  .btn-orange{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .btn-orange:hover{background:#e63e14;border-color:#e63e14}
+  .btn-whatsapp{background:#25D366;color:#fff;border-color:#25D366}
+  .btn-whatsapp:hover{background:#1EBE5B;border-color:#1EBE5B}
+  .btn-sm{padding:10px 20px;font-size:.92rem;min-height:48px}
+  @media(max-width:640px){
+    .btn-sm{padding:10px 16px;font-size:.9rem}
+    .hero-cta .btn,.final .btn{width:100%}
+  }
+
+  /* ---------- NAV / HEADER ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  /* One row at every width — never wraps, never overflows */
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap;min-width:0;padding:8px 0;min-height:64px}
+  .logo{font-weight:900;font-size:clamp(1.12rem,4.6vw,1.3rem);letter-spacing:-.03em;text-decoration:none;flex:0 0 auto;white-space:nowrap;line-height:1.1;min-width:0}
+  .logo em{font-style:normal;color:var(--orange)}
+  .nav-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-left:auto;min-width:0}
+  /* Desktop "Book a call" button — hidden in the bar on mobile + tablet, lives in the menu panel instead */
+  .nav-cta{display:none}
+  /* Hamburger — mobile + tablet, at least 44×44 tap target */
+  .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;flex:0 0 auto;background:var(--white);border:1.5px solid var(--black);border-radius:12px;cursor:pointer;padding:0}
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--black);border-radius:2px;transition:transform .18s ease,opacity .18s ease}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  /* Mobile / tablet dropdown panel — drops below the header bar, never over the logo */
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:2px;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 20px;box-shadow:0 18px 30px rgba(15,15,15,.08)}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:1rem;color:#2b2b28;padding:12px 6px;border-radius:8px;line-height:1.3;min-height:48px;display:flex;align-items:center}
+  .nav-links a:hover{color:var(--orange)}
+  /* Full-width Book a call button at the bottom of the menu panel */
+  .nav-links a.nav-menu-cta{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;padding:14px 28px;min-height:52px;background:var(--black);color:#fff;font-weight:700;font-size:1rem;border:1.5px solid var(--black);border-radius:999px;text-align:center}
+  .nav-links a.nav-menu-cta:hover{background:#2a2a28;color:#fff}
+  @media(min-width:641px){
+    .nav-in{min-height:68px}
+    .nav-links.open{padding:14px 32px 22px}
+  }
+  /* Desktop: logo left, links centre/right, Book a call button right — one row */
+  @media(min-width:1025px){
+    .nav-in{padding:12px 0;min-height:72px;gap:24px}
+    .logo{font-size:1.3rem}
+    .nav-toggle{display:none}
+    .nav-cta{display:inline-flex}
+    .nav-links{display:flex;position:static;flex-direction:row;align-items:center;gap:30px;padding:0;background:transparent;border-bottom:none;box-shadow:none;margin-left:auto;min-width:0}
+    .nav-links a{font-size:.95rem;padding:10px 2px;min-height:0}
+    .nav-links a.nav-menu-cta{display:none}
+    .nav-actions{margin-left:0}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:56px 0 64px}
+  @media(min-width:641px){.hero{padding:72px 0 80px}}
+  @media(min-width:1025px){.hero{padding:88px 0 96px}}
+  .hero-tag{display:inline-flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600;color:var(--grey);line-height:1.45;max-width:100%}
+  .hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+  .hero h1{font-size:clamp(2.2rem,10.5vw,4.9rem);line-height:1.04;font-weight:900;letter-spacing:-.035em;max-width:15ch;margin:24px 0 26px;overflow-wrap:break-word}
+  @media(min-width:641px){.hero h1{font-size:clamp(2.9rem,6.4vw,4.9rem);line-height:1.02}}
+  .hero h1 .u{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:.11em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+  .hero p{font-size:clamp(1rem,1.8vw,1.22rem);line-height:1.65;color:var(--grey);max-width:38rem}
+  .hero p strong{color:var(--black);font-weight:700}
+  .hero-cta{margin-top:36px}
+
+  /* ---------- PROBLEM ---------- */
+  .problem{padding:16px 0 8px}
+  .problem .big{font-size:clamp(1.55rem,6.2vw,2.8rem);line-height:1.28;font-weight:800;letter-spacing:-.025em;max-width:24em}
+  @media(min-width:641px){.problem .big{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25}}
+  .problem .big .dim{color:var(--grey-light)}
+  .problem p.small{margin-top:22px;color:var(--grey);font-size:1.05rem;line-height:1.65;max-width:36rem}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{padding:64px 0 8px}
+  @media(min-width:1025px){.how{padding:104px 0 8px}}
+  .how h2,.pricing h2{font-size:clamp(1.9rem,7vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin-bottom:32px}
+  @media(min-width:641px){.how h2,.pricing h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:40px}}
+  .steps{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;max-width:100%}
+  @media(min-width:641px){.steps{padding:8px 28px}}
+  @media(min-width:1025px){.steps{padding:10px 34px}}
+  .step{display:grid;gap:6px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  /* Tablet: two columns — number rail + content, description under the title */
+  @media(min-width:641px) and (max-width:1024px){
+    .step{grid-template-columns:56px minmax(0,1fr);column-gap:18px;row-gap:6px;padding:26px 0}
+    .step .n{grid-row:span 2}
+    .step p{grid-column:2}
+  }
+  /* Desktop: number / title / description in three columns */
+  @media(min-width:1025px){
+    .step{grid-template-columns:76px 300px minmax(0,1fr);gap:22px;align-items:baseline;padding:28px 0}
+  }
+  .step .n{font-family:'IBM Plex Mono',monospace;font-size:.95rem;font-weight:500;color:var(--orange)}
+  .step h3{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  @media(min-width:641px){.step h3{font-size:1.3rem}}
+  .step p{color:var(--grey);line-height:1.65;font-size:1rem}
+
+  /* ---------- PRICING / CALCULATOR ---------- */
+  .pricing{padding:64px 0 8px}
+  @media(min-width:1025px){.pricing{padding:104px 0 8px}}
+  .pricing .sub{color:var(--grey);font-size:1.05rem;line-height:1.6;max-width:36rem;margin-top:-18px;margin-bottom:32px}
+  @media(min-width:641px){.pricing .sub{margin-top:-24px;margin-bottom:36px}}
+  .calc{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;width:100%;max-width:920px;margin:0 auto}
+  @media(min-width:1025px){.calc{margin:0}}
+  .calc-head{padding:28px 20px 4px}
+  @media(min-width:641px){.calc-head{padding:36px 32px 8px}}
+  @media(min-width:1025px){.calc-head{padding:44px 44px 8px}}
+  .calc-head .plan{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:500}
+  .calc-head h3{font-size:clamp(1.3rem,5.4vw,1.55rem);font-weight:800;letter-spacing:-.02em;margin:12px 0 6px;line-height:1.3}
+  .calc-head p{color:var(--grey);line-height:1.6;font-size:1rem;max-width:34rem}
+  /* Calculator body: 1 column on mobile + tablet, 2 columns on desktop */
+  .calc-body{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  @media(min-width:1025px){.calc-body{grid-template-columns:minmax(0,1fr) 340px}}
+  .calc-options{padding:16px 20px 24px;display:grid;gap:14px;align-content:start;min-width:0}
+  @media(min-width:641px){.calc-options{padding:20px 32px 36px}}
+  @media(min-width:1025px){.calc-options{padding:20px 44px 44px}}
+  /* Option rows: stacked on mobile (text, then price + switch row), side-by-side from tablet up */
+  .calc-row{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--white);min-width:0}
+  @media(min-width:641px){.calc-row{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px}}
+  .calc-row.is-locked{background:var(--bg)}
+  .calc-row.is-free{border-color:#FFD9CF;background:#FFF8F5}
+  .calc-main{flex:1;min-width:0}
+  .calc-title{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;line-height:1.4;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .calc-desc{color:var(--grey);font-size:1rem;line-height:1.6;margin-top:5px}
+  .badge{display:inline-flex;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:4px 9px;color:var(--grey)}
+  .badge-free{background:var(--orange);border-color:var(--orange);color:#fff;font-family:'Archivo',sans-serif;font-size:.78rem;letter-spacing:.02em;text-transform:none;padding:4px 10px;font-weight:800}
+  .calc-control{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;width:100%;flex:none}
+  @media(min-width:641px){.calc-control{flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:10px;width:auto}}
+  .calc-price{text-align:left;flex:none}
+  @media(min-width:641px){.calc-price{text-align:right}}
+  .calc-price b{display:block;font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+  .calc-price span{display:block;color:var(--grey);font-size:.85rem;font-weight:600;margin-top:4px}
+  .calc-price .free-price{color:var(--orange);font-size:1.3rem}
+  /* Toggle switch — 64×48 tap target, 36px tall track */
+  .switch{position:relative;display:inline-block;width:64px;height:48px;flex:none;cursor:pointer}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+  .switch .track{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:36px;background:#D8D2C2;border-radius:999px;transition:background .18s ease}
+  .switch .track::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .18s ease}
+  .switch input:checked + .track{background:var(--black)}
+  .switch input:checked + .track::after{transform:translateX(28px)}
+  .switch input:focus-visible + .track{outline:2px solid var(--orange);outline-offset:3px}
+  .switch input:disabled{cursor:not-allowed}
+  .switch input:disabled + .track{background:var(--orange);opacity:.95}
+  .switch input:disabled + .track::after{transform:translateX(28px)}
+  /* Totals panel: full-width below options on mobile + tablet, sticky right column on desktop */
+  .calc-side{padding:0 20px 24px;min-width:0}
+  @media(min-width:641px){.calc-side{padding:0 32px 32px}}
+  @media(min-width:1025px){.calc-side{padding:20px 28px 32px 0}}
+  .totals{background:var(--black);color:#fff;border-radius:18px;padding:24px 20px;max-width:100%}
+  @media(min-width:641px){.totals{padding:26px 24px}}
+  @media(min-width:1025px){.totals{position:sticky;top:92px}}
+  .totals h4{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#B9B4A8;font-weight:500;margin-bottom:20px}
+  .total-row{padding:16px 0;border-top:1px solid var(--line-dark)}
+  .total-row:first-of-type{border-top:none;padding-top:0}
+  .total-row .label{font-size:.92rem;font-weight:600;color:#D8D2C4;line-height:1.4}
+  .total-row .value{font-size:clamp(1.7rem,6vw,1.9rem);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+  .total-row .value small{font-size:1rem;font-weight:700;color:#B9B4A8}
+  .total-row .breakdown{font-size:.9rem;line-height:1.55;color:#A39C8E;margin-top:5px}
+  .total-row.is-due .value{color:var(--orange);font-size:clamp(1.9rem,6.5vw,2.15rem)}
+  .totals .btn{width:100%;margin-top:20px}
+  .totals .btn-whatsapp{margin-top:10px}
+  .totals .wa-note{font-size:.88rem;line-height:1.5;color:#B9B4A8;margin-top:14px;text-align:center}
+  .calc-note{padding:0 20px 28px;color:var(--grey);font-size:.98rem;line-height:1.6}
+  @media(min-width:641px){.calc-note{padding:0 32px 32px}}
+  @media(min-width:1025px){.calc-note{padding:0 44px 40px}}
+  .calc-note strong{color:var(--black)}
+  .calc-note i{font-style:normal;color:var(--orange)}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{margin-top:64px;background:var(--black);color:#fff;padding:64px 0 60px}
+  @media(min-width:641px){.final{margin-top:88px;padding:80px 0 76px}}
+  @media(min-width:1025px){.final{margin-top:104px;padding:96px 0 88px}}
+  .final h2{font-size:clamp(2.1rem,9.5vw,4.4rem);font-weight:900;letter-spacing:-.035em;line-height:1.06;max-width:13ch;margin-bottom:20px;overflow-wrap:break-word}
+  @media(min-width:641px){.final h2{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05}}
+  .final p{color:#B9B4A8;font-size:1.05rem;line-height:1.65;max-width:34rem;margin-bottom:36px}
+  @media(min-width:641px){.final p{font-size:1.08rem}}
+  .booking h2{max-width:none}
+  .booking p{margin-bottom:28px}
+
+  footer{background:var(--black);color:#fff;padding:36px 0 44px}
+  .foot{display:flex;flex-direction:column;gap:12px;align-items:flex-start;font-size:.95rem;color:#B9B4A8;line-height:1.5}
+  @media(min-width:641px){.foot{flex-direction:row;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:.92rem}}
+  .foot .logo{font-size:1.05rem;color:#fff}
+  .foot a.foot-mail{color:#fff;font-weight:700;text-decoration:none;word-break:break-all}
+  .foot a.foot-mail:hover{color:var(--orange);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- 1 · NAV -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">AI 2 <em>Go</em></a>
+    <div class="nav-links" id="nav-menu">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="nav-menu-cta" href="https://calendly.com/ai2go/30min">Book a call</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-black btn-sm nav-cta" href="https://calendly.com/ai2go/30min">Book a call</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- 2 · HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="hero-tag"><i></i> For real estate agencies · Small teams of 5–20 agents</span>
+    <h1>I automate lead follow-up so you <span class="u">never lose a lead</span> again</h1>
+    <p>The <strong>AI Lead Follow-Up System for Real Estate</strong> replies to every new lead in <strong>under 2 minutes</strong>, qualifies them, books the showing/call, updates the CRM, and revives old leads.</p>
+    <div class="hero-cta">
+      <a class="btn btn-black" href="https://calendly.com/ai2go/30min">Book a free call</a>
+    </div>
+  </div>
+</header>
+
+<!-- 3 · THE PROBLEM -->
+<section class="problem">
+  <div class="wrap">
+    <p class="big">Most real estate teams lose leads every day <span class="dim">because no one replies fast enough.</span></p>
+    <p class="small">Your agents are at showings, in meetings, or off the clock. The enquiry that lands at 9&nbsp;pm gets answered the next morning — and by then, the buyer is already talking to another agency.</p>
+  </div>
+</section>
+
+<!-- 4 · HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Reply in under 2 minutes</h3>
+        <p>Every new lead gets a personal reply by text and email — day or night, weekends included.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Qualify the lead</h3>
+        <p>The system asks about budget, area, timeline and pre-approval, so your team only talks to real buyers and sellers.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Book the showing or call</h3>
+        <p>Qualified leads are booked straight into your agents' calendars, with confirmations and reminders sent for them.</p>
+      </div>
+      <div class="step">
+        <span class="n">04</span>
+        <h3>Update the CRM</h3>
+        <p>Every conversation, answer and booking is logged in your CRM automatically. No manual data entry.</p>
+      </div>
+      <div class="step">
+        <span class="n">05</span>
+        <h3>Revive old leads</h3>
+        <p>Leads that went quiet months ago get re-engaged, and the ones who reply are handed to your agents ready to talk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PRICING CALCULATOR -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">Build your package. Turn options on or off and see your exact price — no surprises.</p>
+
+    <div class="calc" id="calculator">
+      <div class="calc-head">
+        <span class="plan">Pricing calculator</span>
+        <h3>AI Lead Follow-Up System for Real Estate</h3>
+        <p>Replies in under 2 minutes, qualifies, books the showing/call, updates the CRM, and revives old leads.</p>
+      </div>
+
+      <div class="calc-body">
+        <div class="calc-options" role="group" aria-label="Choose your package options">
+
+          <!-- 1 · Base setup — locked -->
+          <div class="calc-row is-locked">
+            <div class="calc-main">
+              <div class="calc-title">AI Lead Follow-Up System — Setup <span class="badge">Included in every package</span></div>
+              <p class="calc-desc">The full system, built for your agency. Always included — this is the base price.</p>
+            </div>
+            <div class="calc-control">
+              <div class="calc-price"><b>$1,495</b><span>one-time</span></div>
+              <span class="switch" aria-hidden="true"><input type="checkbox" id="opt-setup" checked disabled tabindex="-1"><span class="track"></span></span>
+            </div>
+          </div>
+
+          <!-- 2 · Monthly plan -->
+          <div class="calc-row">
+            <div class="calc-main">
+              <div class="calc-title">Monthly Plan</div>
+              <p class="calc-desc">Monthly setup, hosting, monitoring and support so the system keeps running every day.</p>
+            </div>
+            <div class="calc-control">
+              <div class="calc-price"><b>$199</b><span>per month</span></div>
+              <label class="switch" aria-label="Add monthly plan, $199 per month"><input type="checkbox" id="opt-monthly" checked><span class="track"></span></label>
+            </div>
+          </div>
+
+          <!-- 3 · Website add-on -->
+          <div class="calc-row">
+            <div class="calc-main">
+              <div class="calc-title">Website Add-on</div>
+              <p class="calc-desc">Website services — additional price. A professional website for your agency, added to your package.</p>
+            </div>
+            <div class="calc-control">
+              <div class="calc-price"><b>$795</b><span>one-time</span></div>
+              <label class="switch" aria-label="Add website add-on, $795 one-time"><input type="checkbox" id="opt-website"><span class="track"></span></label>
+            </div>
+          </div>
+
+          <!-- 4 · Dashboard — always FREE -->
+          <div class="calc-row is-free">
+            <div class="calc-main">
+              <div class="calc-title"><span style="color:var(--orange);font-weight:900">FREE</span> Client Dashboard <span class="badge-free badge">FREE</span></div>
+              <p class="calc-desc">See your new leads, replies, bookings and follow-ups in one place. Always free — it never adds to your price.</p>
+            </div>
+            <div class="calc-control">
+              <div class="calc-price"><b class="free-price">FREE</b><span>$0 · always</span></div>
+              <label class="switch" aria-label="Include client dashboard, free"><input type="checkbox" id="opt-dashboard" checked><span class="track"></span></label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Totals -->
+        <div class="calc-side">
+          <div class="totals" aria-live="polite">
+            <h4>Your total</h4>
+
+            <div class="total-row">
+              <div class="label">One-time total</div>
+              <div class="value" id="total-onetime">$1,495</div>
+              <p class="breakdown" id="break-onetime">$1,495 setup</p>
+            </div>
+
+            <div class="total-row">
+              <div class="label">Monthly total</div>
+              <div class="value" id="total-monthly">$199<small>/mo</small></div>
+              <p class="breakdown" id="break-monthly">$199/mo monthly plan</p>
+            </div>
+
+            <div class="total-row is-due">
+              <div class="label">Due today / First payment</div>
+              <div class="value" id="total-due">$1,694</div>
+              <p class="breakdown" id="break-due">$1,495 one-time + $199 first month</p>
+            </div>
+
+            <a class="btn btn-orange" href="https://calendly.com/ai2go/30min">Book a free call</a>
+            <a class="btn btn-whatsapp" href="https://wa.link/ijom34" target="_blank" rel="noopener">Continue on WhatsApp</a>
+            <p class="wa-note">Chosen your package? Continue on WhatsApp to confirm and pay.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="calc-note"><i>●</i>&nbsp; <strong>Built in 7 days. Dashboard is always free.</strong> Final details are confirmed on your call.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var SETUP = 1495;
+  var MONTHLY = 199;
+  var WEBSITE = 795;
+  var DASHBOARD = 0; // always free — never adds to any total
+
+  var monthlyEl = document.getElementById('opt-monthly');
+  var websiteEl = document.getElementById('opt-website');
+  var dashboardEl = document.getElementById('opt-dashboard');
+
+  var elOnetime = document.getElementById('total-onetime');
+  var elMonthly = document.getElementById('total-monthly');
+  var elDue = document.getElementById('total-due');
+  var brOnetime = document.getElementById('break-onetime');
+  var brMonthly = document.getElementById('break-monthly');
+  var brDue = document.getElementById('break-due');
+
+  function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+
+  function update(){
+    var hasMonthly = monthlyEl && monthlyEl.checked;
+    var hasWebsite = websiteEl && websiteEl.checked;
+    var hasDashboard = dashboardEl && dashboardEl.checked;
+
+    // Dashboard is intentionally $0 in every case
+    var dashboardCost = hasDashboard ? DASHBOARD : 0;
+
+    var onetime = SETUP + (hasWebsite ? WEBSITE : 0) + dashboardCost;
+    var monthly = hasMonthly ? MONTHLY : 0;
+    var due = onetime + monthly;
+
+    elOnetime.textContent = fmt(onetime);
+    elMonthly.innerHTML = fmt(monthly) + '<small>/mo</small>';
+    elDue.textContent = fmt(due);
+
+    // Breakdowns
+    var oneParts = [fmt(SETUP) + ' setup'];
+    if (hasWebsite) oneParts.push(fmt(WEBSITE) + ' website');
+    if (hasDashboard) oneParts.push('Dashboard FREE ($0)');
+    brOnetime.textContent = oneParts.join(' + ');
+
+    brMonthly.textContent = hasMonthly ? fmt(MONTHLY) + '/mo monthly plan' : 'No monthly plan selected — $0/mo';
+
+    if (monthly > 0) {
+      brDue.textContent = fmt(onetime) + ' one-time + ' + fmt(monthly) + ' first month';
+    } else {
+      brDue.textContent = fmt(onetime) + ' one-time — no monthly payment due';
+    }
+  }
+
+  [monthlyEl, websiteEl, dashboardEl].forEach(function(el){
+    if (el) el.addEventListener('change', update);
+  });
+  update();
+})();
+</script>
+
+<script>
+(function(){
+  var toggle = document.getElementById('nav-toggle');
+  var menu = document.getElementById('nav-menu');
+  if (!toggle || !menu) return;
+
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  function isOpen(){ return menu.classList.contains('open'); }
+
+  toggle.addEventListener('click', function(){ setOpen(!isOpen()); });
+
+  menu.addEventListener('click', function(e){
+    if (e.target && e.target.tagName === 'A') setOpen(false);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && isOpen()){ setOpen(false); toggle.focus(); }
+  });
+
+  document.addEventListener('click', function(e){
+    if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+
+  window.addEventListener('resize', function(){
+    if (window.innerWidth >= 1025 && isOpen()) setOpen(false);
+  });
+})();
+</script>
+
+<!-- 6 · BOOK A CALL -->
+<section class="final booking">
+  <div class="wrap">
+    <h2>Book a free call</h2>
+    <p>Pick a time that works for you — 30 minutes.</p>
+    <a class="btn btn-orange" href="https://calendly.com/ai2go/30min" style="font-size:1.1rem;padding:18px 36px;">Book a free call</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">AI 2 <em>Go</em></a>
+    <span>AI lead follow-up for real estate agencies.</span>
+    <a class="foot-mail" href="mailto:contact.ai2go@gmail.com">contact.ai2go@gmail.com</a>
+    <span>© 2026 AI 2 Go</span>
+  </div>
+</footer>
+
+</body>
+</html>
