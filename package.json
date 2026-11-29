@@ -1,0 +1,9 @@
+{
+  "name": "ai-2-go",
+  "version": "1.0.0",
+  "description": "AI 2 Go Website",
+  "private": true,
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
